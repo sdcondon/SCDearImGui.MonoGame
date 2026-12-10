@@ -97,6 +97,11 @@ public class Program : Game
         // - is generally treated as a completely separate, higher priority GUI.
         consoleWindowRenderer = new ImGuiRenderer(this, inputCaptureState);
 
+#if WINDOWSDX12
+        mainGuiRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
+        consoleWindowRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
+#endif
+
         // We have classes encapsulating each of our individual demos. While most of them don't
         // have any dependency on the game itself (and we can thus use inline field initialisers for them - see above),
         // a few do, so we create them here, passing along what they need.

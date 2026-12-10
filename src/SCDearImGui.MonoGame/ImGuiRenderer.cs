@@ -47,6 +47,8 @@ public sealed class ImGuiRenderer : IDisposable
 
     private nint _nextTextureId;
 
+    private System.Numerics.Vector2 mousePositionScale = new(1, 1);
+
     // Input
     private readonly List<TextInputEventArgs> _textInputs = new(2);
     private KeyboardState _lastKeyboardState;
@@ -174,6 +176,56 @@ public sealed class ImGuiRenderer : IDisposable
     /// </para>
     /// </summary>
     public float MouseWheelHScale { get; set; } = 1f / 120;
+
+    /// <summary>
+    /// <para>
+    /// Applies a mouse position scaling fix. Invoke me on WINDOWSDX12, but not on DESKTOPVK.
+    /// </para>
+    /// <para>
+    /// On WINDOWSDX12, when HardwareModeSwitch is false and FullScreen is true,
+    /// mouse position doesn't get scaled to backbuffer size, meaning that the
+    /// mouse position and ImGui positions don't use the same scale. When this
+    /// is invoked, a scaling is applied to raw mouse position to correct for
+    /// this.
+    /// </para>
+    /// <para>
+    /// Of course, this could be done automatically with a platform-specific version
+    /// of the package. This feels like overkill though, for something that will
+    /// presumably be fixed at some point.
+    /// </para>
+    /// </summary>
+    public void ApplyFullScreenMousePositionScaling(GraphicsDeviceManager gdm)
+    {
+        SetMousePositionScale(
+            gdm.GraphicsDevice.Adapter.CurrentDisplayMode,
+            gdm.GraphicsDevice.PresentationParameters);
+
+        gdm.PreparingDeviceSettings += (s, e) =>
+        {
+            SetMousePositionScale(
+                e.GraphicsDeviceInformation.Adapter.CurrentDisplayMode,
+                e.GraphicsDeviceInformation.PresentationParameters);
+        };
+
+        _game.Window.ClientSizeChanged += (s, e) =>
+        {
+            SetMousePositionScale(
+                gdm.GraphicsDevice.Adapter.CurrentDisplayMode,
+                gdm.GraphicsDevice.PresentationParameters);
+        };
+
+        void SetMousePositionScale(DisplayMode dm, PresentationParameters pp)
+        {
+            if (!pp.HardwareModeSwitch && pp.IsFullScreen)
+            {
+                mousePositionScale = new((float)pp.BackBufferWidth / dm.Width, (float)pp.BackBufferHeight / dm.Height);
+            }
+            else
+            {
+                mousePositionScale = new(1, 1);
+            }
+        }
+    }
 
     /// <summary>
     /// <para>
@@ -500,7 +552,7 @@ public sealed class ImGuiRenderer : IDisposable
         {
             if (mouseState.X != _lastMouseState.X || mouseState.Y != _lastMouseState.Y)
             {
-                _imGuiIO.AddMousePosEvent(mouseState.X, mouseState.Y);
+                _imGuiIO.AddMousePosEvent(mouseState.X * mousePositionScale.X, mouseState.Y * mousePositionScale.Y);
             }
         }
 
