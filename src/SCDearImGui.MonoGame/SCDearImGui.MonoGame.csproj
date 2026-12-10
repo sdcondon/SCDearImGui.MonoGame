@@ -9,7 +9,7 @@
 		<GeneratePackageOnBuild>True</GeneratePackageOnBuild>
 		<Description>MonoGame renderer for ImGuiNET.</Description>
 		<Authors>Simon Condon</Authors>
-		<Copyright>2025 Simon Condon</Copyright>
+		<Copyright>2026 Simon Condon</Copyright>
 
 		<!-- NB: timestamp below doesn't include seconds because depending on such a package gets VS into an infinite restore loop.. -->
 		<Version>0.0.0-local.$([System.DateTime]::Now.ToString(yyMMddTHHmm))</Version>
