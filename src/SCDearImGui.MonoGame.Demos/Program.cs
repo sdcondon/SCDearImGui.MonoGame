@@ -61,8 +61,8 @@ public class Program : Game
         IsMouseVisible = true;
         Content.RootDirectory = "Content";
 
-        // NB: Under DX12, the "default" adapter isn't necessarily one we want to grab
-        // current display mode from. So check for the first one with supported display modes instead.
+        // TODO: switch to adapter with supported display modes if default has none, and add in some
+        // comments regarding Nvidia Optimus & AMD PowerXpress.
         var displayAdapter = GraphicsAdapter.Adapters.First(a => a.SupportedDisplayModes.Any());
         var graphicsDeviceManager = new GraphicsDeviceManager(this)
         {
@@ -105,8 +105,8 @@ public class Program : Game
         // there was a platform-specific version of the package, but I'd really rather avoid this, especially
         // for something that will presumably be fixed at some point.
 #if WINDOWSDX12
-        mainGuiRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
-        consoleWindowRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
+        //mainGuiRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
+        //consoleWindowRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
 #endif
 
         // We have classes encapsulating each of our individual demos. While most of them don't
