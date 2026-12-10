@@ -68,8 +68,9 @@ public class Program : Game
         {
             PreferredBackBufferWidth = displayAdapter.CurrentDisplayMode.Width,
             PreferredBackBufferHeight = displayAdapter.CurrentDisplayMode.Height,
-            IsFullScreen = true
+            IsFullScreen = true,
         };
+
         graphicsDeviceManager.ApplyChanges();
 
         // Now instantiate an object that will keep track of when keyboard and mouse input has been
@@ -97,6 +98,12 @@ public class Program : Game
         // - is generally treated as a completely separate, higher priority GUI.
         consoleWindowRenderer = new ImGuiRenderer(this, inputCaptureState);
 
+        // WINDOWSDX12 has what I would consider a bug in FullScreen when HardwareModeSwitch is false -
+        // mouse position doesn't get scaled to backbuffer size. Invoke the method below to correct for this.
+        // DON'T call this method on DESKTOPVK - mouse position does get scaled on DESKTOPVK, so applying
+        // the scaling again would break it. Yes, in theory this could be done automatically for you if
+        // there was a platform-specific version of the package, but I'd really rather avoid this, especially
+        // for something that will presumably be fixed at some point.
 #if WINDOWSDX12
         mainGuiRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
         consoleWindowRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
