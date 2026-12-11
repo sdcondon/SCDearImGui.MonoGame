@@ -200,11 +200,11 @@ public sealed class ImGuiRenderer : IDisposable
             gdm.GraphicsDevice.Adapter.CurrentDisplayMode,
             gdm.GraphicsDevice.PresentationParameters);
 
-        gdm.PreparingDeviceSettings += (s, e) =>
+        gdm.DeviceReset += (s, e) =>
         {
             SetMousePositionScale(
-                e.GraphicsDeviceInformation.Adapter.CurrentDisplayMode,
-                e.GraphicsDeviceInformation.PresentationParameters);
+                gdm.GraphicsDevice.Adapter.CurrentDisplayMode,
+                gdm.GraphicsDevice.PresentationParameters);
         };
 
         _game.Window.ClientSizeChanged += (s, e) =>
