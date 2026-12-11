@@ -105,8 +105,8 @@ public class Program : Game
         // there was a platform-specific version of the package, but I'd really rather avoid this, especially
         // for something that will presumably be fixed at some point.
 #if WINDOWSDX12
-        //mainGuiRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
-        //consoleWindowRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
+        mainGuiRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
+        consoleWindowRenderer.ApplyFullScreenMousePositionScaling(graphicsDeviceManager);
 #endif
 
         // We have classes encapsulating each of our individual demos. While most of them don't
