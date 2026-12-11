@@ -51,6 +51,7 @@ public sealed class ImGuiRenderer : IDisposable
 
     // Input
     private readonly List<TextInputEventArgs> _textInputs = new(2);
+    private Keys[] _keysBuffer = new Keys[3];
     private KeyboardState _lastKeyboardState;
     private MouseState _lastMouseState;
 
@@ -577,9 +578,18 @@ public sealed class ImGuiRenderer : IDisposable
 
         void AddKeyEvents(KeyboardState fromState, KeyboardState toState, bool isBackwards)
         {
-            foreach (var toPressedKey in toState.GetPressedKeys())
+            var pressedKeyCount = toState.GetPressedKeyCount();
+
+            if (pressedKeyCount > _keysBuffer.Length)
             {
-                if (fromState[toPressedKey] == KeyState.Up && TryMapKey(toPressedKey, out ImGuiKey imguikey))
+                _keysBuffer = new Keys[pressedKeyCount];
+            }
+
+            toState.GetPressedKeys(_keysBuffer);
+
+            for (int i = 0; i < pressedKeyCount; i++)
+            {
+                if (fromState[_keysBuffer[i]] == KeyState.Up && TryMapKey(_keysBuffer[i], out ImGuiKey imguikey))
                 {
                     _imGuiIO.AddKeyEvent(imguikey, !isBackwards);
                 }
