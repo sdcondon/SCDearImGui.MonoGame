@@ -1,9 +1,9 @@
 <Solution>
   <Configurations>
-    <BuildType Name="Debug DesktopVK" />
-    <BuildType Name="Debug WindowsDX12" />
-    <BuildType Name="Release DesktopVK" />
-    <BuildType Name="Release WindowsDX12" />
+    <BuildType Name="Debug-DesktopVK" />
+    <BuildType Name="Debug-WindowsDX12" />
+    <BuildType Name="Release-DesktopVK" />
+    <BuildType Name="Release-WindowsDX12" />
   </Configurations>
   <Folder Name="/Repo Items/">
     <File Path="../.gitattributes" />
@@ -18,9 +18,9 @@
   <Project Path="SCDearImGui.MonoGame.Benchmarks/SCDearImGui.MonoGame.Benchmarks.csproj" />
   <Project Path="SCDearImGui.MonoGame.Demos/SCDearImGui.MonoGame.Demos.csproj" />
   <Project Path="SCDearImGui.MonoGame/SCDearImGui.MonoGame.csproj">
-    <BuildType Solution="Debug DesktopVK|*" Project="Debug" />
-    <BuildType Solution="Debug WindowsDX12|*" Project="Debug" />
-    <BuildType Solution="Release DesktopVK|*" Project="Release" />
-    <BuildType Solution="Release WindowsDX12|*" Project="Release" />
+    <BuildType Solution="Debug-DesktopVK|*" Project="Debug" />
+    <BuildType Solution="Debug-WindowsDX12|*" Project="Debug" />
+    <BuildType Solution="Release-DesktopVK|*" Project="Release" />
+    <BuildType Solution="Release-WindowsDX12|*" Project="Release" />
   </Project>
 </Solution>

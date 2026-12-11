@@ -66,7 +66,7 @@ public class Program : Game
         // NB #1: for WINDOWSDX12 on Windows laptops, the default adapter might be a
         // discrete graphics device that MonoGame doesn't interact with properly, ultimately
         // because Windows thinks the app should be using a "power-saving" (i.e. integrated)
-        // adapter instead. While the discrete graphics device is proably still usable, the mouse
+        // adapter instead. While the discrete graphics device is probably still usable, the mouse
         // position scaling fix applied below relies on the reported current display mode - which
         // will be incorrect in this scenario. So ultimately, you need to respect Windows' desired
         // adapter if you want to use that fix (which you will probably need if you want to use 

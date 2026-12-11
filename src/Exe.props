@@ -1,6 +1,6 @@
 <Project>
 	<PropertyGroup>
-		<Configurations>Debug DesktopVK;Debug WindowsDX12;Release DesktopVK;Release WindowsDX12</Configurations>
+		<Configurations>Debug-DesktopVK;Debug-WindowsDX12;Release-DesktopVK;Release-WindowsDX12</Configurations>
 	</PropertyGroup>
 
 	<!-- DEBUG PROPS -->

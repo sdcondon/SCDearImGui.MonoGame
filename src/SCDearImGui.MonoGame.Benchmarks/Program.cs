@@ -1,4 +1,5 @@
 ﻿using BenchmarkDotNet.Configs;
+using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Running;
 using System.Reflection;
 
@@ -10,5 +11,14 @@ BenchmarkSwitcher.FromAssembly(Assembly.GetExecutingAssembly()).Run(args, GetGlo
 static IConfig GetGlobalConfig()
 {
     return DefaultConfig.Instance
-        .WithOptions(ConfigOptions.DisableOptimizationsValidator);
+        .WithOptions(ConfigOptions.DisableOptimizationsValidator)
+#if (WINDOWSDX12 && DEBUG)
+        .AddJob(Job.Default.WithCustomBuildConfiguration("Debug-WindowsDX12"));
+#elif (WINDOWSDX12 && RELEASE)
+        .AddJob(Job.Default.WithCustomBuildConfiguration("Release-WindowsDX12"));
+#elif (DESKTOPVK && DEBUG)
+        .AddJob(Job.Default.WithCustomBuildConfiguration("Debug-DesktopVK"));
+#elif (DESKTOPVK && RELEASE)
+        .AddJob(Job.Default.WithCustomBuildConfiguration("Release-DesktopVK"));
+#endif
 }

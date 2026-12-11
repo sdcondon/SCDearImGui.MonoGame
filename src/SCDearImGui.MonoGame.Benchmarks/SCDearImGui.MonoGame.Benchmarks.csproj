@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <Import Project="../Exe.props"/>	
+  <Import Project="..\Exe.props"/>	
 	
   <PropertyGroup>
 	<OutputType>Exe</OutputType>
@@ -16,5 +16,13 @@
   <ItemGroup>
     <ProjectReference Include="..\SCDearImGui.MonoGame\SCDearImGui.MonoGame.csproj" />
   </ItemGroup>
+	<ItemGroup Condition="'$(MonoGamePlatform)' == 'DesktopVK'">
+		<PackageReference Include="MonoGame.Runtime.Mac.Vulkan" Version="3.8.*" />
+		<PackageReference Include="MonoGame.Runtime.Linux.Vulkan" Version="3.8.*" />
+		<PackageReference Include="MonoGame.Runtime.Windows.Vulkan" Version="3.8.*" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(MonoGamePlatform)' == 'WindowsDX12'">
+		<PackageReference Include="MonoGame.Runtime.Windows.DX12" Version="3.8.*" />
+	</ItemGroup>
 
 </Project>
