@@ -196,26 +196,15 @@ public sealed class ImGuiRenderer : IDisposable
     /// </summary>
     public void ApplyFullScreenMousePositionScaling(GraphicsDeviceManager gdm)
     {
-        SetMousePositionScale(
-            gdm.GraphicsDevice.Adapter.CurrentDisplayMode,
-            gdm.GraphicsDevice.PresentationParameters);
+        SetMousePositionScale(this, null!);
+        gdm.DeviceReset += SetMousePositionScale;
+        _game.Window.ClientSizeChanged += SetMousePositionScale;
 
-        gdm.DeviceReset += (s, e) =>
+        void SetMousePositionScale(object? sender, EventArgs args)
         {
-            SetMousePositionScale(
-                gdm.GraphicsDevice.Adapter.CurrentDisplayMode,
-                gdm.GraphicsDevice.PresentationParameters);
-        };
+            var dm = gdm.GraphicsDevice.Adapter.CurrentDisplayMode;
+            var pp = gdm.GraphicsDevice.PresentationParameters;
 
-        _game.Window.ClientSizeChanged += (s, e) =>
-        {
-            SetMousePositionScale(
-                gdm.GraphicsDevice.Adapter.CurrentDisplayMode,
-                gdm.GraphicsDevice.PresentationParameters);
-        };
-
-        void SetMousePositionScale(DisplayMode dm, PresentationParameters pp)
-        {
             if (!pp.HardwareModeSwitch && pp.IsFullScreen)
             {
                 mousePositionScale = new((float)pp.BackBufferWidth / dm.Width, (float)pp.BackBufferHeight / dm.Height);

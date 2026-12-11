@@ -158,6 +158,13 @@ class DisplaySettingsWindow
                 Text($"Is Default: {adapter.IsDefaultAdapter}");
                 Text($"Description: {adapter.Description}");
                 Text($"Current Display Mode: {adapter.CurrentDisplayMode}");
+                Text($"VendorId: {adapter.VendorId}");
+
+                Text("Supported Display Modes:");
+                foreach (var dm in adapter.SupportedDisplayModes)
+                {
+                    Text($"{dm.Width} x {dm.Height}, {dm.Format}");
+                }
             }
         }
 
