@@ -64,14 +64,14 @@ public class Program : Game
         GraphicsAdapter usableAdapter = GraphicsAdapter.DefaultAdapter;
 #if WINDOWSDX12
         // NB #1: for WINDOWSDX12 on Windows laptops, the default adapter might be a
-        // discrete graphics device that isn't fully set up because Windows thinks the
-        // app should be run using "power-saving" GPU setup. While the discrete graphics
-        // device might be usable strictly speaking, the mouse position scaling fix applied
-        // below relies on reported current display mode - which will be incorrect in
-        // this scenario. So you need this check if you want to use that fix (which you
-        // will probably need if you want to use HardwareModeSwitch=false).
-        // NB #2: You can specify GPU preferences on a per-app basis in
-        // Settings > System > Display > Graphics.    
+        // discrete graphics device that MonoGame doesn't interact with properly, ultimately
+        // because Windows thinks the app should be using a "power-saving" (i.e. integrated)
+        // adapter instead. While the discrete graphics device is proably still usable, the mouse
+        // position scaling fix applied below relies on the reported current display mode - which
+        // will be incorrect in this scenario. So ultimately, you need to respect Windows' desired
+        // adapter if you want to use that fix (which you will probably need if you want to use 
+        // HardwareModeSwitch=false). That's what this check is doing.
+        // NB #2: You can specify GPU preferences on a per-app basis in Settings > System > Display > Graphics.
         if (!usableAdapter.SupportedDisplayModes.Any())
         {
             usableAdapter = GraphicsAdapter.Adapters.First(a => a.SupportedDisplayModes.Any());
